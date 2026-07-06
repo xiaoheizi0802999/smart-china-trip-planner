@@ -125,7 +125,7 @@ export function VideoHero() {
       className="relative min-h-screen overflow-hidden bg-ink text-rice"
       aria-label="旅行影像首页"
     >
-      <div ref={mediaRef} className="absolute inset-0 will-change-transform">
+      <div ref={mediaRef} className="pointer-events-none absolute inset-0 will-change-transform">
         {heroFilmSlides.map((item, index) => (
           <video
             key={item.video}
@@ -137,6 +137,8 @@ export function VideoHero() {
               index === active ? "opacity-100" : "opacity-0"
             )}
             autoPlay={index === 0}
+            controls={false}
+            disablePictureInPicture
             muted
             playsInline
             preload="auto"

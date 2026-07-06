@@ -56,4 +56,18 @@ describe("home music carousel", () => {
     expect(playerSource).toContain("audio.pause()");
     expect(playerSource).toContain("autoPlay={homeMusicPlayerConfig.autoPlay}");
   });
+
+  it("lets the compact top-right player collapse and expand without stopping music", () => {
+    const playerSource = readFileSync(
+      join(process.cwd(), "components/home-music-carousel.tsx"),
+      "utf8"
+    );
+
+    expect(playerSource).toContain("isCompact");
+    expect(playerSource).toContain("setIsCompact");
+    expect(playerSource).toContain("aria-expanded={!isCompact}");
+    expect(playerSource).toContain("Maximize2");
+    expect(playerSource).toContain("Minimize2");
+    expect(playerSource).toContain("w-16");
+  });
 });

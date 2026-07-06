@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Crown, Map, Route } from "lucide-react";
+import { ArrowRight, Crown, Map as MapIcon, Route } from "lucide-react";
 import { PageHero } from "@/components/page-hero";
 import { QuotaBadge } from "@/components/quota-badge";
 import { TripCard } from "@/components/trip-card";
@@ -25,13 +25,36 @@ export default async function DashboardPage() {
     .eq("user_id", user.id)
     .order("created_at", { ascending: false })
     .limit(3);
-  const { data: favoriteTrips } = await supabase
-    .from("planner_results")
-    .select("*")
+
+  const { data: favoriteRows } = await supabase
+    .from("favorites")
+    .select("item_id, created_at")
     .eq("user_id", user.id)
-    .eq("is_favorited", true)
+    .eq("item_type", "planner_result")
     .order("created_at", { ascending: false })
-    .limit(3);
+    .limit(6);
+
+  const favoriteTripIds = (favoriteRows || []).map((item) => item.item_id);
+  let favoriteTrips: PlannerResultRow[] = [];
+
+  if (favoriteTripIds.length > 0) {
+    const { data: favoriteTripRows } = await supabase
+      .from("planner_results")
+      .select("*")
+      .eq("user_id", user.id)
+      .in("id", favoriteTripIds);
+
+    const favoriteTripMap = new Map(
+      ((favoriteTripRows || []) as PlannerResultRow[]).map((trip) => [
+        trip.id,
+        { ...trip, is_favorited: true }
+      ])
+    );
+    favoriteTrips = favoriteTripIds
+      .map((id) => favoriteTripMap.get(id))
+      .filter((trip): trip is PlannerResultRow => Boolean(trip))
+      .slice(0, 3);
+  }
 
   const quota = calculateQuotaState({
     vipStatus: Boolean(profile?.vip_status),
@@ -49,7 +72,7 @@ export default async function DashboardPage() {
     },
     {
       href: "/metro",
-      icon: Map,
+      icon: MapIcon,
       title: "地铁路线辅助",
       desc: "查看主要城市线路和模拟换乘建议，减少旅途中临时查找。"
     },
@@ -119,9 +142,16 @@ export default async function DashboardPage() {
               </Link>
             </div>
             <div className="grid gap-5">
-              {((favoriteTrips || []) as PlannerResultRow[]).map((trip) => (
-                <TripCard key={trip.id} trip={trip} />
-              ))}
+              {favoriteTrips.length > 0 ? (
+                favoriteTrips.map((trip) => <TripCard key={trip.id} trip={trip} />)
+              ) : (
+                <div className="soft-border rounded-lg bg-white/70 p-8 text-sm leading-7 text-soot/68">
+                  还没有收藏的 AI 规划。打开“我的行程”，把想反复查看的路线收藏起来。
+                  <Link href="/trips" className="mt-4 inline-flex text-wine">
+                    去收藏规划
+                  </Link>
+                </div>
+              )}
             </div>
           </section>
         </div>

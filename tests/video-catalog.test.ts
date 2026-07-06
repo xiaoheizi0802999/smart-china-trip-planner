@@ -82,4 +82,12 @@ describe("travel video catalog content", () => {
     expect(heroSource).not.toContain("poster={slide.poster}");
     expect(heroSource).not.toContain("loop");
   });
+
+  it("prevents mobile taps on background hero video from pausing playback", () => {
+    const heroSource = readFileSync(join(process.cwd(), "components/video-hero.tsx"), "utf8");
+
+    expect(heroSource).toContain("pointer-events-none");
+    expect(heroSource).toContain("disablePictureInPicture");
+    expect(heroSource).toContain("controls={false}");
+  });
 });

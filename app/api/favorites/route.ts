@@ -20,6 +20,29 @@ async function getUserAndClient() {
   return { supabase, user };
 }
 
+async function syncPlannerResultFavoriteFlag({
+  supabase,
+  userId,
+  itemType,
+  itemId,
+  favorited
+}: {
+  supabase: Awaited<ReturnType<typeof createSupabaseServerClient>>;
+  userId: string;
+  itemType: string;
+  itemId: string;
+  favorited: boolean;
+}) {
+  const isPlannerResultFavorite = itemType === "planner_result";
+  if (!isPlannerResultFavorite) return null;
+
+  return supabase
+    .from("planner_results")
+    .update({ is_favorited: favorited })
+    .eq("user_id", userId)
+    .eq("id", itemId);
+}
+
 export async function GET() {
   const { supabase, user } = await getUserAndClient();
   if (!user) return NextResponse.json({ error: "请先登录" }, { status: 401 });
@@ -61,6 +84,15 @@ export async function POST(request: Request) {
     .single();
 
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+  const syncError = await syncPlannerResultFavoriteFlag({
+    supabase,
+    userId: user.id,
+    itemType,
+    itemId,
+    favorited: true
+  }).then((result) => result?.error);
+  if (syncError) return NextResponse.json({ error: syncError.message }, { status: 500 });
+
   return NextResponse.json({ favorite: data });
 }
 
@@ -83,5 +115,14 @@ export async function DELETE(request: Request) {
     .eq("item_id", itemId);
 
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+  const syncError = await syncPlannerResultFavoriteFlag({
+    supabase,
+    userId: user.id,
+    itemType,
+    itemId,
+    favorited: false
+  }).then((result) => result?.error);
+  if (syncError) return NextResponse.json({ error: syncError.message }, { status: 500 });
+
   return NextResponse.json({ ok: true });
 }
