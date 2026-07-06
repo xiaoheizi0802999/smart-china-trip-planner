@@ -104,7 +104,7 @@ SUPABASE_SERVICE_ROLE_KEY=your-supabase-service-role-key
 
 DEEPSEEK_API_KEY=your-deepseek-api-key
 DEEPSEEK_API_URL=https://api.deepseek.com/chat/completions
-DEEPSEEK_MODEL=deepseek-chat
+DEEPSEEK_MODEL=deepseek-v4-flash
 ```
 
 `DEEPSEEK_API_KEY` 只在服务端读取，不能放到前端。未配置 DeepSeek Key 时，AI 生成接口会返回错误提示，不会用固定假数据冒充生成结果。
@@ -145,7 +145,7 @@ where user_id = '用户 uuid';
 1. 申请 DeepSeek API Key。
 2. 设置 `DEEPSEEK_API_KEY`。
 3. 默认接口为 `https://api.deepseek.com/chat/completions`。
-4. 默认模型为 `deepseek-chat`。
+4. 默认模型为 `deepseek-v4-flash`。
 
 生成流程：
 

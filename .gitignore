@@ -29,3 +29,5 @@ Thumbs.db
 coverage/
 
 # audio assets used by the home soundtrack player
+
+.vercel/

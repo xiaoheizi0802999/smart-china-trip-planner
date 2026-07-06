@@ -49,6 +49,14 @@ describe("travel video catalog content", () => {
     expect(videoUrls.every((url) => url.endsWith(".mp4"))).toBe(true);
   });
 
+  it("caps the first hero video at fifteen seconds before moving to the next film", () => {
+    const heroSource = readFileSync(join(process.cwd(), "components/video-hero.tsx"), "utf8");
+
+    expect(heroFilmSlides[0].maxDurationSeconds).toBe(15);
+    expect(heroSource).toContain("onTimeUpdate");
+    expect(heroSource).toContain("handleVideoProgress");
+  });
+
   it("keeps the home music window while removing hero preview and media controls", () => {
     const pageSource = readFileSync(join(process.cwd(), "app/page.tsx"), "utf8");
     const heroSource = readFileSync(join(process.cwd(), "components/video-hero.tsx"), "utf8");

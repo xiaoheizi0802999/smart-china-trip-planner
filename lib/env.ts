@@ -27,7 +27,7 @@ export const deepseekApiKey = readEnv("DEEPSEEK_API_KEY");
 export const deepseekApiUrl =
   readEnv("DEEPSEEK_API_URL") || "https://api.deepseek.com/chat/completions";
 
-export const deepseekModel = readEnv("DEEPSEEK_MODEL") || "deepseek-chat";
+export const deepseekModel = readEnv("DEEPSEEK_MODEL") || "deepseek-v4-flash";
 
 export function hasSupabaseConfig() {
   return Boolean(configuredSupabaseUrl && configuredSupabaseAnonKey);

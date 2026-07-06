@@ -55,7 +55,7 @@ export function AuthForm() {
   }
 
   return (
-    <div className="glass-panel w-full max-w-md rounded-lg p-7 shadow-soft">
+    <div className="glass-panel w-full max-w-md rounded-lg bg-rice/94 p-7 text-ink shadow-soft ring-1 ring-ink/10">
       <div className="mb-8">
         <p className="text-sm font-semibold uppercase tracking-[0.22em] text-wine">
           Account
@@ -63,33 +63,33 @@ export function AuthForm() {
         <h1 className="mt-3 font-serif text-3xl font-semibold text-ink">
           {mode === "login" ? "回到你的旅行空间" : "创建旅行账户"}
         </h1>
-        <p className="mt-3 text-sm leading-7 text-soot/65">
+        <p className="mt-3 text-sm leading-7 text-soot/78">
           登录后可以生成 AI 行程、保存历史记录、收藏旅行方案和开通 VIP。
         </p>
       </div>
       <form onSubmit={handleSubmit} className="space-y-4">
         <label className="block">
-          <span className="mb-2 block text-sm font-medium text-soot">邮箱</span>
-          <span className="flex items-center gap-3 rounded-lg border border-soot/12 bg-white/70 px-4 py-3 transition focus-within:border-bamboo">
-            <Mail className="h-4 w-4 text-soot/45" />
+          <span className="mb-2 block text-sm font-semibold text-ink">邮箱</span>
+          <span className="flex items-center gap-3 rounded-lg border border-soot/22 bg-white/92 px-4 py-3 transition focus-within:border-bamboo focus-within:bg-white">
+            <Mail className="h-4 w-4 text-soot/62" />
             <input
               type="email"
               value={email}
               onChange={(event) => setEmail(event.target.value)}
-              className="w-full bg-transparent text-sm outline-none"
+              className="w-full bg-transparent text-sm font-medium text-ink outline-none placeholder:text-soot/55"
               placeholder="you@example.com"
             />
           </span>
         </label>
         <label className="block">
-          <span className="mb-2 block text-sm font-medium text-soot">密码</span>
-          <span className="flex items-center gap-3 rounded-lg border border-soot/12 bg-white/70 px-4 py-3 transition focus-within:border-bamboo">
-            <LockKeyhole className="h-4 w-4 text-soot/45" />
+          <span className="mb-2 block text-sm font-semibold text-ink">密码</span>
+          <span className="flex items-center gap-3 rounded-lg border border-soot/22 bg-white/92 px-4 py-3 transition focus-within:border-bamboo focus-within:bg-white">
+            <LockKeyhole className="h-4 w-4 text-soot/62" />
             <input
               type="password"
               value={password}
               onChange={(event) => setPassword(event.target.value)}
-              className="w-full bg-transparent text-sm outline-none"
+              className="w-full bg-transparent text-sm font-medium text-ink outline-none placeholder:text-soot/55"
               placeholder="至少 6 位"
             />
           </span>
@@ -105,7 +105,7 @@ export function AuthForm() {
       </form>
       <button
         onClick={() => setMode(mode === "login" ? "register" : "login")}
-        className="mt-5 text-sm text-soot/62 transition hover:text-wine"
+        className="mt-5 text-sm font-semibold text-soot/78 transition hover:text-wine"
       >
         {mode === "login" ? "还没有账户？创建一个" : "已有账户？去登录"}
       </button>

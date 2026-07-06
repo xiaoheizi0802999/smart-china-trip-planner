@@ -94,6 +94,16 @@ export type FeaturedVideo = {
   image: string;
 };
 
+export type HeroFilmSlide = {
+  title: string;
+  subtitle: string;
+  location: string;
+  duration: string;
+  video: string;
+  poster: string;
+  maxDurationSeconds?: number;
+};
+
 export type CityVideoCollection = {
   city: string;
   keywords: string[];
@@ -113,13 +123,14 @@ export const filmNavigation: FilmNavItem[] = [
   { href: "/planner", label: "AI规划" }
 ];
 
-export const heroFilmSlides = [
+export const heroFilmSlides: HeroFilmSlide[] = [
   {
     title: "晨曦中国：山河与城的交响",
     subtitle:
       "自然山河、城市气息、街巷烟火、高铁飞驰，用镜头记录中国的真实与感动。",
     location: "桂林 / 江南 / 高铁窗外",
     duration: "08:24",
+    maxDurationSeconds: 15,
     video:
       "https://videos.pexels.com/video-files/2169880/2169880-uhd_2560_1440_30fps.mp4",
     poster:

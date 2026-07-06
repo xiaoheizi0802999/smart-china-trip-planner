@@ -49,6 +49,35 @@ export function resolveDeepSeekChatCompletionsUrl(rawUrl: string) {
   }
 }
 
+export const deepseekRequestTimeoutMs = 90000;
+
+function isOfficialDeepSeekUrl(rawUrl: string) {
+  try {
+    const hostname = new URL(rawUrl).hostname;
+    return hostname === "api.deepseek.com" || hostname.endsWith(".deepseek.com");
+  } catch {
+    return false;
+  }
+}
+
+export function resolveDeepSeekModel(rawUrl: string, configuredModel: string) {
+  const model = configuredModel.trim() || "deepseek-v4-flash";
+
+  if (!isOfficialDeepSeekUrl(rawUrl)) {
+    return model;
+  }
+
+  if (
+    model === "deepseek-chat" ||
+    model === "deepseek-reasoner" ||
+    model === "deepseek-v4-pro"
+  ) {
+    return "deepseek-v4-flash";
+  }
+
+  return model;
+}
+
 export function buildTravelPrompt(payload: PlannerPayload, plannerItems: string[] = []) {
   return `
 你是一名专业中国旅行规划师，熟悉中国城市交通、景点、美食、拍照玩法、亲子玩法、城市文化、地铁和高铁衔接。
@@ -112,11 +141,12 @@ export async function generateTravelPlan(
     throw new Error("DEEPSEEK_API_KEY 未配置，无法生成真实 AI 行程。");
   }
 
+  const requestUrl = resolveDeepSeekChatCompletionsUrl(deepseekApiUrl);
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 45000);
+  const timeout = setTimeout(() => controller.abort(), deepseekRequestTimeoutMs);
 
   try {
-    const response = await fetch(resolveDeepSeekChatCompletionsUrl(deepseekApiUrl), {
+    const response = await fetch(requestUrl, {
       method: "POST",
       signal: controller.signal,
       headers: {
@@ -124,7 +154,7 @@ export async function generateTravelPlan(
         Authorization: `Bearer ${deepseekApiKey}`
       },
       body: JSON.stringify({
-        model: deepseekModel,
+        model: resolveDeepSeekModel(requestUrl, deepseekModel),
         response_format: { type: "json_object" },
         messages: [
           {
@@ -136,7 +166,7 @@ export async function generateTravelPlan(
             content: buildTravelPrompt(payload, plannerItems)
           }
         ],
-        temperature: 0.7
+        temperature: 0.55
       })
     });
 
@@ -156,7 +186,7 @@ export async function generateTravelPlan(
     return aiTravelPlanSchema.parse(parsedJson);
   } catch (error) {
     if (error instanceof DOMException && error.name === "AbortError") {
-      throw new Error("DeepSeek 请求超时，请稍后重试。");
+      throw new Error("DeepSeek 请求超时（已等待 90 秒），请减少城市/天数后重试或稍后再试。");
     }
     if (error instanceof SyntaxError || error instanceof z.ZodError) {
       throw new Error("DeepSeek 返回格式不符合结构化行程要求，请重试。");

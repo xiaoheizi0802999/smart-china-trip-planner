@@ -111,6 +111,14 @@ export function VideoHero() {
     setActive((current) => (current + 1) % heroFilmSlides.length);
   }
 
+  function handleVideoProgress(index: number, currentTime: number) {
+    const maxDuration = heroFilmSlides[index]?.maxDurationSeconds;
+    if (index !== active || !maxDuration || currentTime < maxDuration) return;
+
+    videoRefs.current[index]?.pause();
+    setActive((current) => (current === index ? (current + 1) % heroFilmSlides.length : current));
+  }
+
   return (
     <section
       ref={containerRef}
@@ -134,6 +142,7 @@ export function VideoHero() {
             preload="auto"
             aria-hidden="true"
             onEnded={() => handleVideoEnded(index)}
+            onTimeUpdate={(event) => handleVideoProgress(index, event.currentTarget.currentTime)}
           >
             <source src={item.video} type="video/mp4" />
           </video>

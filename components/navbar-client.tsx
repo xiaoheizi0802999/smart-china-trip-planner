@@ -30,27 +30,32 @@ export function NavbarClient({
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-40 transition duration-500",
-        scrolled ? "bg-ink/72 text-rice shadow-soft backdrop-blur-2xl" : "bg-transparent text-rice"
+        "fixed inset-x-0 top-0 z-40 text-rice transition duration-500",
+        scrolled ? "bg-ink/82 shadow-soft backdrop-blur-2xl" : "bg-transparent"
       )}
     >
       <div className="container-shell flex h-20 items-center justify-between gap-5">
-        <Link href="/" className="group leading-none">
+        <Link href="/" className="group leading-none drop-shadow-[0_2px_12px_rgba(0,0,0,0.45)]">
           <span className="block font-serif text-2xl font-semibold tracking-wide text-rice">
             China Vista
           </span>
-          <span className="mt-1 block text-xs uppercase tracking-[0.28em] text-rice/58">
+          <span className="mt-1 block text-xs font-semibold uppercase tracking-[0.28em] text-rice/78">
             视界中国
           </span>
         </Link>
 
-        <nav className="hidden items-center rounded-full border border-white/12 bg-white/8 px-4 py-2 text-sm text-rice/76 backdrop-blur-xl lg:flex">
+        <nav
+          className={cn(
+            "hidden items-center rounded-full border px-4 py-2 text-sm font-semibold text-rice/95 shadow-[0_14px_40px_rgba(0,0,0,0.22)] backdrop-blur-2xl lg:flex",
+            scrolled ? "border-rice/14 bg-ink/62" : "border-rice/18 bg-ink/48"
+          )}
+        >
           {navItems.map((item) => (
             <Link
               key={item.href}
               href={item.href}
               className={cn(
-                "rounded-full px-4 py-2 transition hover:bg-white/10 hover:text-white",
+                "rounded-full px-4 py-2 text-rice/95 transition hover:bg-rice/12 hover:text-white",
                 item.href === "/planner" && "text-gold"
               )}
             >
@@ -58,7 +63,10 @@ export function NavbarClient({
             </Link>
           ))}
           {isAdmin ? (
-            <Link href="/admin" className="rounded-full px-4 py-2 transition hover:bg-white/10">
+            <Link
+              href="/admin"
+              className="rounded-full px-4 py-2 text-rice/95 transition hover:bg-rice/12 hover:text-white"
+            >
               管理
             </Link>
           ) : null}
@@ -68,20 +76,20 @@ export function NavbarClient({
           <Link
             href="/cities"
             aria-label="搜索旅行内容"
-            className="focus-ring hidden h-11 w-11 items-center justify-center rounded-full border border-white/14 bg-white/8 text-rice transition hover:bg-white/14 md:flex"
+            className="focus-ring hidden h-11 w-11 items-center justify-center rounded-full border border-rice/18 bg-ink/48 text-rice shadow-[0_14px_40px_rgba(0,0,0,0.18)] backdrop-blur-2xl transition hover:bg-ink/62 md:flex"
           >
             <Search className="h-5 w-5" />
           </Link>
           <Link
             href={userHref}
-            className="focus-ring hidden items-center gap-2 rounded-full border border-white/14 bg-rice px-4 py-2 text-sm font-medium text-ink transition hover:-translate-y-0.5 hover:bg-white md:inline-flex"
+            className="focus-ring hidden items-center gap-2 rounded-full border border-rice/50 bg-rice px-4 py-2 text-sm font-semibold text-ink shadow-[0_14px_40px_rgba(0,0,0,0.18)] transition hover:-translate-y-0.5 hover:bg-white md:inline-flex"
           >
             <UserRound className="h-4 w-4" />
             {userLabel}
           </Link>
           <button
             onClick={() => setOpen((value) => !value)}
-            className="focus-ring flex h-11 w-11 items-center justify-center rounded-full border border-white/14 bg-white/8 text-rice lg:hidden"
+            className="focus-ring flex h-11 w-11 items-center justify-center rounded-full border border-rice/18 bg-ink/48 text-rice backdrop-blur-2xl lg:hidden"
             aria-label="打开导航"
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -97,7 +105,7 @@ export function NavbarClient({
                 key={item.href}
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className="rounded-lg px-4 py-3 text-sm text-rice/78 transition hover:bg-white/8 hover:text-white"
+                className="rounded-lg px-4 py-3 text-sm font-semibold text-rice/95 transition hover:bg-white/8 hover:text-white"
               >
                 {item.label}
               </Link>
@@ -106,7 +114,7 @@ export function NavbarClient({
               <Link
                 href="/admin"
                 onClick={() => setOpen(false)}
-                className="rounded-lg px-4 py-3 text-sm text-rice/78 transition hover:bg-white/8 hover:text-white"
+                className="rounded-lg px-4 py-3 text-sm font-semibold text-rice/95 transition hover:bg-white/8 hover:text-white"
               >
                 管理后台
               </Link>
@@ -114,7 +122,7 @@ export function NavbarClient({
             <Link
               href={userHref}
               onClick={() => setOpen(false)}
-              className="mt-2 rounded-lg bg-rice px-4 py-3 text-sm font-medium text-ink"
+              className="mt-2 rounded-lg bg-rice px-4 py-3 text-sm font-semibold text-ink"
             >
               {userLabel}
             </Link>
